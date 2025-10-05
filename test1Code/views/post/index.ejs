@@ -1,0 +1,149 @@
+<% layout('layouts/boilePlate') %>
+
+<main>
+  <div class="container">
+    <div class="row">
+      <!-- Sidebar: Top Accounts -->
+      <div class="col-12 col-md-3 mb-2 d-none d-md-block" style="height: 100%; overflow-y:auto;">
+        <div class="bg-light p-3 rounded me-2 ms-0">
+          <h5 style="padding: 0.4rem; font-size:30px;">Top Accounts</h5>
+          
+          <% if (User && User.length > 0) { %>
+            <% 
+              // Get unique authors
+              const uniqueUser = [];
+              const seenUser = new Set();
+              
+              User.forEach(user => {
+                if (user && !seenUser.has(user._id.toString())) {
+                  seenUser.add(user._id.toString());
+                  uniqueUser.push(user);
+                }
+              });
+            %>
+            
+            <% uniqueUser.forEach(user => { %>
+              <div class="card my-3" style="width: 13rem;">
+                <div class="card-body text-center">
+                  <span
+                    class="badge bg-secondary rounded-circle d-inline-flex align-items-center justify-content-center mx-auto mb-3"
+                    style="width: 50px; height: 50px; font-size: 1.5rem"
+                  >
+                    <% 
+                      const firstInitial = user.firstName ? user.firstName.charAt(0).toUpperCase() : '';
+                      const lastInitial = user.lastName ? user.lastName.charAt(0).toUpperCase() : '';
+                      const initials = firstInitial + lastInitial || 'U';
+                    %>
+                    <%= initials %>
+                  </span>
+                      <h5>
+                  <a
+                    href="/user/<%= user._id %>"
+                    style="text-decoration: none; color: black"
+                    onmouseover="this.style.color='blue'; this.style.textDecoration='underline'"
+                    onmouseout="this.style.color='black'; this.style.textDecoration='none'"
+                  >
+                    <h5>
+                      <% if (user) { %> <%= user.username %> <% }
+                      else { %> Unknown User <% } %>
+                    </h5>
+                  </a>
+                </h5>
+                </div>
+              </div>
+            <% }); %>
+          <% } else { %>
+            <p class="text-muted">No users found.</p>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- Main Content: Posts -->
+      <div class="col-12 col-md-9">
+        <% if (Posts.length === 0) { %>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+          "
+        >
+          <p
+            class="text-muted"
+            style="font-size: 50px; font-weight: 300; text-align: center"
+          >
+            No posts yet.
+          </p>
+        </div>
+        <% } else { %> 
+          <% for (let post of Posts) { %>
+            <div class="card mb-3">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-12 col-md-4 mb-2 mb-md-0">
+                    <% if (post.images && post.images.length > 0 ) { %>
+                      <!-- ✅ CHANGED: Wrap image in link to post -->
+                      <a href="/post/<%= post._id %>">
+                        <img
+                          src="<%= post.images[0].url %>"
+                          class="w-100 rounded"
+                          alt="Post image"
+                          style="
+                            height: 250px;
+                            width: 100%;
+                            object-fit: contain;
+                            object-position: center;
+                          "
+                        />
+                      </a>
+                    <% } %>
+                  </div>
+                  <div class="col-12 col-md-8">
+                    <!-- Post Author -->
+                    <div class="d-flex align-items-center mb-2">
+                      <span
+                        class="badge bg-secondary rounded-circle d-inline-flex align-items-center justify-content-center me-2"
+                        style="width: 40px; height: 40px; font-size: 0.9rem"
+                      >
+                        <% 
+                          const firstInitial = post.author.firstName ? post.author.firstName.charAt(0).toUpperCase() : '';
+                          const lastInitial = post.author.lastName ? post.author.lastName.charAt(0).toUpperCase() : '';
+                          const initials = firstInitial + lastInitial || 'U';
+                        %>
+                        <%= initials %>
+                      </span>
+                      <!-- ✅ CHANGED: username link goes to user profile -->
+                      <h3>
+                        <a
+                          href="/user/<%= post.author._id %>"
+                          style="text-decoration: none; color: black"
+                          onmouseover="this.style.color='blue'; this.style.textDecoration='underline'"
+                          onmouseout="this.style.color='black'; this.style.textDecoration='none'"
+                        >
+                          <%= post.author.username %>
+                        </a>
+                      </h3>
+                    </div>
+                    
+                    <p class="card-text">
+                      <%= post.description || 'No description' %>
+                    </p>
+
+                    <button
+                      class="btn btn-link text-dark p-0 border-0 like-btn"
+                      data-post-id="<%= post._id %>"
+                    >
+                      <i class="far fa-heart fa-2x"></i>
+                      <span class="ms-2 like-count"><%= post.likes || 0 %></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% } %> 
+        <% } %>
+      </div>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,63 @@
+<% layout('layouts/boilePlate') %>
+
+<div class="container d-flex align-items-center justify-content-center min-vh-90">
+  <div class="row w-100 mt-5">
+    <div class="col-10 offset-1 col-sm-8 offset-sm-2 col-md-6 offset-md-3" 
+         style="border: 1px gray solid; padding: 50px; border-radius: 15px; box-shadow: 2px 2px 50px;">
+      
+      <form action="/login" method="POST">
+        <div class="mb-3">
+          <label for="username" class="form-label">Username </label>
+          <input
+            type="text"
+            class="form-control"
+            id="username"
+            name="username"
+            placeholder="Enter username "
+            required
+          />
+        </div>
+        
+        <div class="mb-3 position-relative">
+          <label for="password" class="form-label">Password</label>
+          <div class="input-group">
+            <input
+              type="password"
+              class="form-control"
+              id="password"
+              name="password" 
+              placeholder="***********"
+              required
+            />
+            <button 
+              type="button" 
+              class="btn btn-outline-secondary"
+              onclick="togglePasswordVisibility()"
+            >
+              <i class="fa-solid fa-eye" id="toggleIcon"></i>
+            </button>
+          </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+function togglePasswordVisibility() {
+  const passwordInput = document.getElementById('password');
+  const toggleIcon = document.getElementById('toggleIcon');
+  
+  if (passwordInput.type === 'password') {
+    passwordInput.type = 'text';
+    toggleIcon.classList.remove('fa-solid', 'fa-eye');
+    toggleIcon.classList.add('fa-solid', 'fa-eye-slash');
+  } else {
+    passwordInput.type = 'password';
+    toggleIcon.classList.remove('fa-solid', 'fa-eye-slash');
+    toggleIcon.classList.add('fa-solid', 'fa-eye');
+  }
+}
+</script>

@@ -1,0 +1,209 @@
+/* http://meyerweb.com/eric/tools/css/reset/ */
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    /* font: inherit; */  /* REMOVE THIS LINE */
+    vertical-align: baseline;
+}
+
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+    display: block;
+}
+
+
+ol, ul {
+    list-style: none;
+}
+
+blockquote, q {
+    quotes: none;
+}
+
+blockquote:before, blockquote:after,
+q:before, q:after {
+    content: '';
+    content: none;
+}
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+body {
+    line-height: 1.5;
+    font-family: 'Playfair Display', serif;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+p {
+    font-size: 1rem;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+@media (min-width: 992px) {
+  .nav-link {
+    position: relative;
+  }
+  
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: black;
+    margin-left: 10%;
+    transition: width 0.8s ease-in-out;
+  }
+  
+  .nav-link:hover::after {
+    width: 80%;
+  }
+}
+footer,.navbar{
+  border-bottom: 1px gray solid;
+  background-size: 300%;
+  background-image: linear-gradient(90deg,rgba(138, 137, 137, 0.723),gray,white);
+  animation: n_f_decoration 10s infinite alternate;
+}
+
+@keyframes n_f_decoration {
+  0%{background-position: left;}
+  100%{background-position: right;}
+}
+.card{
+  box-shadow: 2px 2px 10px 3px;
+  margin-bottom: 25px;
+}
+.img_home{
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 0.2px black solid;
+    box-shadow: 1px 1px 10px 1px black,
+                2px 2px 10px 3px gray;
+}
+.h-container{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5rem;
+    flex-direction: row;
+    background-image: linear-gradient(90deg,rgb(188, 188, 188),white);
+    animation: n_f_decoration 10s ease-in
+}
+.t-container{
+    min-height: 100%;
+    width: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 1.5rem;
+    
+}
+p.thanks{
+    background-image: linear-gradient(#725555 5%,gray,rgb(217, 217, 217));
+    padding: 2rem;
+    border-radius: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.thanks::before,
+.thanks::after {
+    content: "" !important;
+    position: absolute;
+    inset: -2px; /* Shorthand for top, right, bottom, left: -2px */
+    background: conic-gradient(
+        from var(--deg) at center,
+        #ff0000a5,
+        #6b5353,
+        #808080,
+        #ffffff,
+        #ff0000a5
+    );
+    border-radius: inherit;
+    z-index: -1;
+    animation: autoRotate 10s linear infinite;
+    padding: 3px; /* This creates the border thickness */
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.thanks::after {
+    filter: blur(10px);
+    z-index: -2;
+}
+
+@keyframes autoRotate {
+    to {
+        --deg: 360deg;
+    }
+}
+
+@property --deg {
+    syntax: '<angle>';
+    inherits: true;
+    initial-value: 0deg;
+}
+.welcome{
+      background-size: 300%;
+  background-image: linear-gradient(90deg,rgb(198, 5, 5),gray,white);
+  animation: n_f_decoration 3s infinite alternate;
+  background-clip: text;
+  color: transparent;
+
+}
+@media (max-width: 777px) {
+    .h-container {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
+    }
+    
+    .img_home {
+        margin-bottom: 20px; 
+        width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    }
+    .t-container{
+    min-height: 100%;
+    width: 90%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 1.5rem;
+    
+}
+}

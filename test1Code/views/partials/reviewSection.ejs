@@ -1,0 +1,39 @@
+
+    <div class="card mb-3">
+      <div class="card-header">
+        <h5>Reviews </h5>
+      </div>
+      <div class="card-body" style="max-height: 500px; overflow-y: auto;">
+        <% if (currentUser) { %>  
+            <div class="mb-3">
+              <form action="/post/<%= post._id %>/reviews" method="POST">
+              <label for="body" class="form-label">Leave a review</label>
+              <textarea class="form-control" name="review[body]" id="body" cols="30" rows="3" required></textarea>
+            </div>
+            <button class="btn btn-success btn-sm" type="submit">
+              Add review
+            </button>
+          </form>
+        <% } %>
+
+        <% if (post.reviews && post.reviews.length > 0) { %>
+          <% for(let review of post.reviews) { %>
+            <div class="card my-2">
+              <div class="card-body">
+                <h3 class="card-title"><%= review.author.username %></h3>
+                <h5 class="card-text"> <%= review.body %></h5>
+                <% if (currentUser && review.author._id && review.author._id.equals(currentUser._id)) { %>
+                  <form action="/post/<%= post._id %>/reviews/<%= review._id %>?_method=DELETE" method="POST" class="d-inline">
+                    <button class="btn btn-sm btn-danger">
+                      delete <i class="fas fa-trash"></i>
+                    </button>
+                  </form>
+                <% } %>
+              </div>
+            </div>
+          <% } %>
+        <% }  %>
+      </div>
+    </div>
+  </div>
+

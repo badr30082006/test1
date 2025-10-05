@@ -1,0 +1,70 @@
+<% layout('layouts/boilePlate') %>
+
+<main>
+  <div class="container mt-4">
+    <!-- User Header -->
+    <div class="row mb-4">
+      <div class="col-12 d-flex align-items-center">
+        <!-- Avatar -->
+        <span
+          class="badge bg-secondary rounded-circle d-inline-flex align-items-center justify-content-center me-3"
+          style="width: 80px; height: 80px; font-size: 1.5rem;"
+        >
+          <% 
+            const firstInitial = user.firstName ? user.firstName.charAt(0).toUpperCase() : '';
+            const lastInitial = user.lastName ? user.lastName.charAt(0).toUpperCase() : '';
+            const initials = firstInitial + lastInitial || 'U';
+          %>
+          <%= initials %>
+        </span>
+        
+        <!-- Username -->
+        <h1 class="mb-0"><%= user.username %></h1>
+      </div>
+    </div>
+
+    <!-- Posts Grid -->
+    <div class="row g-3">
+      <% if (user.posts && user.posts.length > 0) { %>
+        <% for (let post of user.posts) { %>
+          <div class="col-12 col-md-4">
+            <a href="/post/<%= post._id %>" class="text-decoration-none text-dark">
+              <div class="card h-90">
+                <!-- Post Image -->
+                <div class="card-body">
+                  <% if (post.images && post.images.length > 0) { %>
+                    <img
+                      src="<%= post.images[0].url %>"
+                      class="w-100 rounded"
+                      alt="Post image"
+                      style="
+                        height: 200px;
+                        object-fit: cover;
+                        object-position: center;
+                      "
+                    />
+                  <% } else { %>
+                    <div class="bg-light" style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                      <span class="text-muted">No image</span>
+                    </div>
+                  <% } %>
+                  
+                  <!-- Post Description -->
+                  
+                    <p class="card-text " style="font-size: 20px;">
+                      <%= post.description || 'No description' %>
+                    </p>
+                 
+                </div>
+              </div>
+            </a>
+          </div>
+        <% } %>
+      <% } else { %>
+        <div class="col-12 text-center">
+          <p class="text-muted">No posts yet.</p>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</main>
